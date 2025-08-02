@@ -1,0 +1,170 @@
+{% load static %}
+
+<div class="tm-top-header" style="background-color: #000;">
+  <div class="container">
+    <div class="row">
+      <div class="tm-top-header-inner d-flex justify-content-between align-items-center py-3">
+
+        <!-- Logo -->
+        <div class="tm-logo-container d-flex align-items-center gap-2">
+          <img src="{% static 'img/logo.png' %}" alt="Cafe House Logo" class="tm-site-logo" style="height: 50px;">
+          <h1 class="tm-site-name tm-handwriting-font text-white mb-0">Cafe House</h1>
+        </div>
+
+        <!-- Desktop Navbar -->
+        <nav class="tm-nav d-none d-lg-flex">
+          <ul class="tm-nav-ul d-flex gap-4 mb-0">
+            <li><a href="{% url 'home:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+            <li><a href="" class="nav-link {% if request.resolver_match.url_name == 'menu' %}active{% endif %}">Menu</a></li>
+            <li><a href="" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="tm-mobile-menu d-lg-none">
+          <button id="mobile-menu-toggle" class="tm-menu-button" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu-dropdown" class="tm-mobile-dropdown d-lg-none">
+      <ul class="tm-nav-ul">
+        <li><a href="{% url 'home:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+        <li><a href="" class="{% if request.resolver_match.url_name == 'menu' %}active{% endif %}">Menu</a></li>
+        <li><a href="" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Navbar links */
+.tm-nav-ul li a,
+.tm-mobile-dropdown ul li a {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.tm-nav-ul li a:hover,
+.tm-mobile-dropdown ul li a:hover {
+  color: #c9a56a;
+}
+
+.tm-nav-ul li a.active {
+  color: #c9a56a;
+  font-weight: bold;
+}
+
+/* Hamburger button */
+.tm-menu-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+
+.tm-menu-button span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: 0.4s ease;
+}
+
+.tm-menu-button.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.tm-menu-button.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.tm-menu-button.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile Dropdown */
+.tm-mobile-dropdown {
+  background-color: #111;
+  box-shadow: 0 4px 8px rgba(255,255,255,0.05);
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.3s ease;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+.tm-mobile-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tm-mobile-dropdown ul li a {
+  display: block;
+  padding: 14px 24px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tm-mobile-dropdown ul li a.active {
+  color: #c9a56a;
+}
+
+.tm-mobile-dropdown.open {
+  max-height: 300px;
+  opacity: 1;
+  transform: scaleY(1);
+  padding: 10px 0;
+}
+
+/* Responsive toggling */
+@media (min-width: 992px) {
+  .tm-mobile-menu,
+  .tm-mobile-dropdown {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .tm-nav {
+    display: none !important;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const toggleButton = document.getElementById('mobile-menu-toggle');
+  const dropdown = document.getElementById('mobile-menu-dropdown');
+
+  if (toggleButton && dropdown) {
+    toggleButton.addEventListener('click', function () {
+      dropdown.classList.toggle('open');
+      toggleButton.classList.toggle('open');
+    });
+
+    dropdown.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        dropdown.classList.remove('open');
+        toggleButton.classList.remove('open');
+      });
+    });
+  }
+});
+</script>

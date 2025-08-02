@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+
+
+
+
+    <!-- Preloader -->
+    <div id="loader-wrapper">
+      <div id="loader"></div>
+      <div class="loader-section section-left"></div>
+      <div class="loader-section section-right"></div>
+    </div>
+    <!-- End Preloader -->
+ 
+    <section class="tm-welcome-section">
+      <div class="container tm-position-relative">
+        <div class="tm-lights-container">
+          <img src="{% static 'img/light.png' %}" alt="Light" class="light light-1">
+          <img src="{% static 'img/light.png' %}" alt="Light" class="light light-2">
+          <img src="{% static 'img/light.png' %}" alt="Light" class="light light-3">  
+        </div>        
+        <div class="row tm-welcome-content">
+          <h2 class="white-text tm-handwriting-font tm-welcome-header"><img src="{% static 'img/header-line.png' %}" alt="Line" class="tm-header-line">&nbsp;Welcome To&nbsp;&nbsp;<img src="{% static 'img/header-line.png' %}" alt="Line" class="tm-header-line"></h2>
+          <h2 class="gold-text tm-welcome-header-2">Cafe House</h2>
+          <p class="gray-text tm-welcome-description">Cafe House template is a mobile-friendly responsive <span class="gold-text">Bootstrap v3.3.5</span> layout by <span class="gold-text">templatemo</span>. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculusnec quam felis, ultricies nec, pellentesque eu, pretium quis, sem.</p>
+          <a href="#main" class="tm-more-button tm-more-button-welcome">Details</a>      
+        </div>
+        <img src="{% static 'img/table-set.png' %}" alt="Table Set" class="tm-table-set img-responsive">             
+      </div>      
+    </section>
+    <div class="tm-main-section light-gray-bg">
+      <div class="container" id="main">
+        <section class="tm-section row">
+          <div class="col-lg-9 col-md-9 col-sm-8">
+            <h2 class="tm-section-header gold-text tm-handwriting-font">The Best Coffee for you</h2>
+            <h2>Cafe House</h2>
+            <p class="tm-welcome-description">This is free HTML5 website template from <span class="blue-text">template</span><span class="green-text">mo</span>. Fndimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Ettiam sit amet orci eget eros faucibus tincidunt.</p>
+            <a href="#" class="tm-more-button margin-top-30">Read More</a> 
+          </div>
+          <div class="col-lg-3 col-md-3 col-sm-4 tm-welcome-img-container">
+            <div class="inline-block shadow-img">
+              <img src="{% static 'img/1.jpg' %}" alt="Image" class="img-circle img-thumbnail">  
+            </div>              
+          </div>            
+        </section>          
+   <section class="tm-section tm-section-margin-bottom-0">
+  <div class="container">
+    <div class="row">
+      <!-- Our Story -->
+      <div class="col-lg-4 py-0 py-lg-5" data-aos="fade-right">
+        <h1 class="mb-3">Our Story</h1>
+        <h5 class="mb-3">Your go-to spot for an exceptional coffee experience in Suez</h5>
+        <p>
+          Since the beginning, Rayan Lounge has aimed to be more than just a coffee shop.
+          We believe that every cup tells a story, and every moment deserves the perfect setting.
+          That’s why we created a warm ambiance, soft music, and excellent service — making every visit memorable.
+        </p>
+      </div>
+
+      <!-- Image Center -->
+      <div class="col-lg-4 py-5 py-lg-0 d-flex align-items-center justify-content-center" data-aos="zoom-in">
+        <div style="max-width: 100%; height: auto;">
+          <img src="{% static 'img/special-1.jpg' %}" alt="About Rayan Lounge"
+               style="width: 100%; height: auto; object-fit: contain; border-radius: 10px;">
+        </div>
+      </div>
+
+      <!-- Our Vision -->
+      <div class="col-lg-4 py-0 py-lg-5" data-aos="fade-left">
+        <h1 class="mb-3">Our Vision</h1>
+        <p>
+          We strive to be your first choice whenever you need a break, a quality drink, or a friendly atmosphere.
+          Our team is highly trained and dedicated to delivering the best service, with attention to every detail being the secret behind our success.
+        </p>
+        <h5 class="mb-3"><i class="fa fa-check text-primary mr-3"></i>Indoor & outdoor seating</h5>
+        <h5 class="mb-3"><i class="fa fa-check text-primary mr-3"></i>Premium coffee from top roasters</h5>
+        <h5 class="mb-3"><i class="fa fa-check text-primary mr-3"></i>Free Wi-Fi & relaxed vibes</h5>
+        <a href="" class="tm-more-button margin-top-30">View Menu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+   <!-- Services Start (بديل Today's Special) -->
+<div class="row justify-content-center">
+  <!-- Card 1 -->
+  <div class="col-md-6 col-lg-3 mb-4 d-flex" data-aos="fade-up">
+    <div class="card h-100 w-100 shadow text-center p-3" style="border-radius: 12px;">
+      <img src="{% static 'img/breakfast.jpg' %}" class="card-img-top mb-3" style="height: 180px; object-fit: cover; border-radius: 10px;" alt="Breakfast">
+      <h5 class="card-title"><i class="fa fa-utensils text-primary mr-2"></i>Luxurious Breakfast</h5>
+      <p class="card-text">Start your day with a rich variety of breakfast options served fresh every morning at Rayan Lounge.</p>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="col-md-6 col-lg-3 mb-4 d-flex" data-aos="fade-up" data-aos-delay="100">
+    <div class="card h-100 w-100 shadow text-center p-3" style="border-radius: 12px;">
+      <img src="{% static 'img/service-2.jpg' %}" class="card-img-top mb-3" style="height: 180px; object-fit: cover; border-radius: 10px;" alt="Coffee">
+      <h5 class="card-title"><i class="fa fa-coffee text-primary mr-2"></i>Signature Fresh Coffee</h5>
+      <p class="card-text">Enjoy freshly brewed coffee made with premium ingredients, crafted for true coffee lovers.</p>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="col-md-6 col-lg-3 mb-4 d-flex" data-aos="fade-up" data-aos-delay="200">
+    <div class="card h-100 w-100 shadow text-center p-3" style="border-radius: 12px;">
+      <img src="{% static 'img/service-3.jpg' %}" class="card-img-top mb-3" style="height: 180px; object-fit: cover; border-radius: 10px;" alt="Quality">
+      <h5 class="card-title"><i class="fa fa-award text-primary mr-2"></i>Best Quality Coffee</h5>
+      <p class="card-text">Our expert baristas deliver consistently high-quality coffee for a premium café experience.</p>
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="col-md-6 col-lg-3 mb-4 d-flex" data-aos="fade-up" data-aos-delay="300">
+    <div class="card h-100 w-100 shadow text-center p-3" style="border-radius: 12px;">
+      <img src="{% static 'img/service-4.jpg' %}" class="card-img-top mb-3" style="height: 180px; object-fit: cover; border-radius: 10px;" alt="Outdoor">
+      <h5 class="card-title"><i class="fa fa-tree text-primary mr-2"></i>Outdoor Lounge</h5>
+      <p class="card-text">Enjoy your coffee in a peaceful outdoor setting, perfect for sunny mornings or relaxing evenings.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Reservation Section (Static) -->
+<section class="tm-section py-5">
+  <div class="container">
+    <div class="row justify-content-center mb-5" data-aos="fade-up">
+      <div class="col-lg-12 text-center">
+        <h2 class="tm-section-header gold-text tm-handwriting-font">
+          <img src="{% static 'img/logo.png' %}" alt="Logo" class="tm-site-logo"> Reservation
+        </h2>
+        <div class="tm-hr-container"><hr class="tm-hr"></div>
+      </div>
+    </div>
+
+    <div class="row align-items-center">
+      <!-- Image -->
+      <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-right">
+        <img src="{% static 'img/menu-board.png' %}" alt="Reservation" class="img-fluid rounded shadow" style="height: 100%; max-height: 350px; object-fit: cover;">
+      </div>
+
+      <!-- Static Form -->
+      <div class="col-lg-8" data-aos="fade-left">
+        <form class="p-4 bg-light rounded shadow-sm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" class="form-control" id="name" placeholder="Enter your name">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" class="form-control" id="phone" placeholder="Enter your phone">
+          </div>
+
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <input type="number" class="form-control" id="guests" min="1" placeholder="e.g. 2">
+          </div>
+
+          <div class="form-group">
+            <label for="date">Reservation Date</label>
+            <input type="date" class="form-control" id="date">
+          </div>
+
+          <div class="form-group">
+            <label for="time">Time</label>
+            <input type="time" class="form-control" id="time">
+          </div>
+
+          <div class="text-right">
+            <button type="submit" class="btn btn-primary font-weight-bold px-4 py-2">Book Now</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+      </div>
+    </div> 
+
+
+
+
+{% endblock body %}
